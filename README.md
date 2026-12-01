@@ -91,6 +91,10 @@ python scripts/recalc_check.py "output/Charter/Charter Model.xlsx"             #
 
 I developed this with **Claude Code** (Anthropic) as an AI pair programmer and transcription assistant. I defined the methodology, the audit rules, the model format and the conventions, and I reviewed the output. The workflow is packaged as a Claude Code skill in `.claude/skills/modelo-historico/`.
 
+## Related
+
+This is the first step of a larger set of AI agents for equity research: see [investment-research-agents](https://github.com/mateubertt/investment-research-agents).
+
 ## Resumen en español
 
 Herramienta que convierte los informes anuales (10-K) de una compañía en un modelo histórico de 10 años en Excel. El modelo es as-reported y cada subtotal se verifica contra el informe. Incluye una hoja de auditoría con miles de checks y la explicación de cada reexpresión. Ejemplos completos: Charter Communications y PayPal.
