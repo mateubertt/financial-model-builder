@@ -9,6 +9,8 @@ Turns a company's annual reports (Forms 10-K) into a **10-year, as-reported hist
 
 ![Charter cockpit](docs/img/charter-cockpit.png)
 
+**Browse the models without Excel:** GitHub does not preview `.xlsx` files, so each model is also exported to PDF. You can open [Charter](docs/pdf/Charter%20Model.pdf), [PayPal](docs/pdf/PayPal%20Model.pdf) or my [Uber valuation model](docs/pdf/Uber%20Tech%20Model%20VF.pdf) in the browser. The Audit sheet is shortened to its first rows in the PDFs; the full audit is in the Excel files.
+
 ## Why
 
 Building historicals by hand is slow and error-prone. Companies rename lines, reclassify items and restate prior years, so copying numbers from the latest report is not enough. This project:
@@ -32,7 +34,7 @@ edgar_10k.py   (Edge)      extract_pdfs.py   work/<Co>/statements.py      valida
 4. **Validate.** `validate_statements.py` re-adds every subtotal of every report. Transcription must give 0 failures before moving on.
 5. **Build.** `build_model.py` writes the workbook. Company-specific choices (line names, analysis rows, KPIs) live in `work/<Company>/spec.py`, so the builder itself is generic.
 6. **Audit.** The workbook runs cross-statement checks, note-vs-statement checks, roll-forwards and cross-report consistency. Each check is tagged OK, DIFF, RESTATED (changed in a later report) or INFO (expected difference, explained).
-7. **Review.** `render_sheets.py` exports every sheet to PNG for a visual check. `recalc_check.py` recalculates in Excel and confirms 0 formula errors.
+7. **Review.** `render_sheets.py` exports every sheet to PNG for a visual check. `recalc_check.py` recalculates in Excel and confirms 0 formula errors. `export_pdf.py` exports the whole workbook to PDF.
 
 ## What the workbook contains
 
@@ -70,7 +72,7 @@ work/Charter, work/Paypal    transcribed data and company spec (one block per an
 output/                      finished models (Excel)
 reference/                   my own Uber valuation model, whose Valuation layout the builder follows
 .claude/skills/              the Claude Code skill that runs the workflow (in Spanish)
-docs/img/                    screenshots
+docs/img, docs/pdf             screenshots and PDF versions of the models
 ```
 
 ## Run it
