@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# Annual reports are public but large: download them with scripts/edgar_10k.py
+Input/
+*.pdf
+~$*.xlsx
